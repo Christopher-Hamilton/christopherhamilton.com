@@ -258,7 +258,7 @@ h1,h2,h3{text-wrap:balance}h4,p{text-wrap:pretty}
 .section{padding:32px 16px}.nav{padding:0 16px}
 .grid-cards{grid-template-columns:1fr}
 .grid-media{grid-template-columns:1fr}
-.grid-pubs{grid-template-columns:1fr}
+.grid-pubs{grid-template-columns:minmax(0,1fr)}
 .back-to-top{width:48px;height:48px;bottom:16px;right:16px}
 .chart-bars{gap:2px}
 /* Page banners mobile */
@@ -277,6 +277,9 @@ h1,h2,h3{text-wrap:balance}h4,p{text-wrap:pretty}
 /* Small links and toggles: an invisible strip above and below enlarges the tap area to ~44 px without moving anything */
 .nav-logo,.related-pub .rp-doi,.data-entry .link,.scholar-link,.card-toggle,.compact-card .cc-title,.team-toggle{position:relative}
 .nav-logo::before,.related-pub .rp-doi::before,.data-entry .link::before,.scholar-link::before,.card-toggle::before,.compact-card .cc-title::before,.team-toggle::before{content:"";position:absolute;left:0;right:0;top:-9px;bottom:-9px}
+/* DOI links on the Publications page: 8 px strips (the Abstract button sits 8.5 px below) */
+.pub-entry .doi{position:relative}
+.pub-entry .doi::before{content:"";position:absolute;left:0;right:0;top:-8px;bottom:-8px}
 }
 @keyframes fadeInUp{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
 .fade-in{animation:fadeInUp .7s ease-out both}
@@ -560,9 +563,9 @@ html[data-start-page="research"] #page-research,html[data-start-page="publicatio
 .latest-card .lc-thumb{background-size:cover;background-position:center;min-height:8rem;transition:transform .5s}
 .latest-card.has-thumb:hover .lc-thumb{transform:scale(1.03)}
 /* two columns only when each card is wide enough for the picture beside the text */
-@media(max-width:68.75em){#latest-pubs.grid-pubs,#latest-extra.grid-pubs{grid-template-columns:1fr}}
+@media(max-width:68.75em){#latest-pubs.grid-pubs,#latest-extra.grid-pubs{grid-template-columns:minmax(0,1fr)}}
 .latest-card.has-thumb .lc-thumb{min-height:9rem}
-@media(max-width:768px){.grid-pubs{grid-template-columns:1fr}.latest-card,.latest-card.has-thumb{grid-template-columns:1fr;gap:8px}.latest-card .lc-meta{border-right:none;padding-right:0}.latest-card .lc-thumb{aspect-ratio:16/9;min-height:0}}
+@media(max-width:768px){.grid-pubs{grid-template-columns:minmax(0,1fr)}.latest-card,.latest-card.has-thumb{grid-template-columns:minmax(0,1fr);gap:8px}.latest-card .lc-meta{border-right:none;padding-right:0}.latest-card .lc-thumb,.latest-card.has-thumb .lc-thumb{aspect-ratio:16/9;min-height:0}}
 .grid-media .media-item{display:block}
 .grid-media .media-item.is-hidden{display:none}
 .scholar-metrics{margin-top:4px}
@@ -632,7 +635,7 @@ html{scroll-behavior:auto}
 .tm-tip{position:absolute;pointer-events:none;max-width:330px;background:rgba(10,8,7,.95);border:1px solid var(--border);border-radius:8px;padding:10px 12px;line-height:1.4;color:var(--text);opacity:0;transition:opacity .12s;z-index:2}
 .tm-tip b{display:block;font-weight:600;margin-bottom:4px}
 .tm-tip span{color:var(--dim);font-size:.9em}
-.tm-legend{display:grid;grid-template-columns:repeat(auto-fill,minmax(17rem,1fr));gap:4px 14px;margin:14px 0 0;padding:0;list-style:none}
+.tm-legend{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(17rem,100%),1fr));gap:4px 14px;margin:14px 0 0;padding:0;list-style:none}
 .tm-legend button{all:unset;box-sizing:border-box;width:100%;cursor:pointer;display:flex;gap:10px;align-items:center;min-height:44px;padding:4px 8px;border-radius:6px;color:var(--text-body);line-height:1.3}
 .tm-legend button:hover,.tm-legend button[aria-pressed="true"]{background:var(--bg-card);box-shadow:inset 0 0 0 1px var(--border)}
 .tm-legend button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
